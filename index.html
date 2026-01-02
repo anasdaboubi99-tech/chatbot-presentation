@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chatbot Presentation</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; }
+        #info { position: absolute; top: 10px; left: 10px; color: white; font-family: Arial; }
+    </style>
+</head>
+<body>
+    <div id="info">
+        <h1>AI-Powered Chatbot for Customer Support</h1>
+        <p>Use mouse to rotate. Click to advance slides.</p>
+        <div id="slide-content">Slide 1: Introduction - AI chatbots revolutionize support with 24/7 availability.</div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Scene setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // Chatbot model (simple cube as placeholder)
+        const geometry = new THREE.BoxGeometry(1, 1, 1);
+        const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+        const cube = new THREE.Mesh(geometry, material);
+        scene.add(cube);
+
+        // Floating text (using sprites for simplicity)
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        context.font = 'Bold 20px Arial';
+        context.fillStyle = 'rgba(255,255,255,1)';
+        context.fillText('Benefits: Efficiency & Cost Savings', canvas.width / 2, canvas.height / 2);
+        const texture = new THREE.CanvasTexture(canvas);
+        const spriteMaterial = new THREE.SpriteMaterial({ map: texture });
+        const sprite = new THREE.Sprite(spriteMaterial);
+        sprite.position.set(2, 0, 0);
+        scene.add(sprite);
+
+        camera.position.z = 5;
+
+        // Slides data
+        const slides = [
+            "Slide 1: Introduction - AI chatbots revolutionize support.",
+            "Slide 2: How They Work - NLP and ML for conversations.",
+            "Slide 3: Benefits - 24/7, scalable, personalized.",
+            "Slide 4: Examples - Amazon, Banking, Telecom.",
+            "Slide 5: Implementation - Assess, Choose, Train, Deploy."
+        ];
+        let currentSlide = 0;
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            cube.rotation.x += 0.01;
+            cube.rotation.y += 0.01;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Click to advance slides
+        document.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            document.getElementById('slide-content').innerText = slides[currentSlide];
+        });
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
